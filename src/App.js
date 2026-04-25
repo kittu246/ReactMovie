@@ -1,43 +1,68 @@
-import React,{useState} from "react";
-import movieData from "./data/movieData";
-import Movies from "./component/Movies";
-import MovieDetails from "./component/MovieDetails";
-
-const App =() =>{
-
-    const [selectedMovie,setSelectedMovie ] = useState(null);
-    console.log(selectedMovie);
+import {
+  useState,
+  useRef
+} from "react"; 
 
 
-    return (
-        <div>
-            {/* <h1>Movie Details</h1>
-
-            {movieData.map((movie) => {
-               return <h4 onClick={() => setSelectedMovie(movie)}>{movie.title}</h4>
-            })} */}
-            <Movies updateSelectedMovie={setSelectedMovie}/>
-            <MovieDetails selectedMovie={selectedMovie}/>
-            
-            {/* {
-                selectedMovie &&
-                 <div>
-                <h5>{selectedMovie.title}</h5>
-                <p>{selectedMovie.genre}</p>
-                <p>{selectedMovie.director}</p>
-            </div>
-            } */}
-           
-
-
-
-
-
-
-
-        </div>
-    )
-}
-
-
-export default App;
+function App() { 
+  const inputRef = useRef(null); 
+  const resultRef = useRef(null); 
+  const [result, setResult] = useState(0); 
+ 
+  function plus(e) { 
+    e.preventDefault(); 
+    setResult((result) => result + Number(inputRef.current.value)); 
+  }; 
+ 
+  function minus(e) { 
+    e.preventDefault();
+    setResult((prev) => prev-Number(inputRef.current.value))
+  };
+ 
+  function times(e) { 
+   e.preventDefault();
+    setResult((prev) => prev*Number(inputRef.current.value))
+  }; 
+ 
+  function divide(e) { 
+    e.preventDefault();
+    setResult((prev) => prev/Number(inputRef.current.value))
+  };
+ 
+  function resetInput(e) { 
+   e.preventDefault();
+    inputRef.current.value=0
+  }; 
+ 
+  function resetResult(e) { 
+  	e.preventDefault();
+    setResult(0);
+  }; 
+ 
+  return ( 
+    <div className="App"> 
+      <div> 
+        <h1>Simplest Working Calculator</h1> 
+      </div> 
+      <form> 
+        <p ref={resultRef}> 
+          {result} 
+        </p> 
+        <input
+          pattern="[0-9]" 
+          ref={inputRef} 
+          type="number" 
+          placeholder="Type a number" 
+        /> 
+        <button onClick={plus}>add</button> 
+       <button onClick={minus}>Minus</button> 
+       <button onClick={times}>Multiply</button> 
+       <button onClick={divide}>Devide</button> 
+      <button onClick={resetInput}>ResetInput</button> 
+       <button onClick={resetResult}>ResetResult</button> 
+      </form> 
+    </div> 
+  ); 
+} 
+ 
+export default App; 
